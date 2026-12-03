@@ -415,6 +415,12 @@ function renderHeatmap(rows) {
 }
 
 function getHeatmapDataFromCsvText(csvText) {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('landing')) {
+        url.searchParams.delete('landing');
+        window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+    }
+
     const rows = parseCSV(csvText);
     currentHeatmapRows = rows;
     renderHeatmap(rows);
@@ -560,6 +566,8 @@ function boot() {
 
     const urlParams = new URLSearchParams(window.location.search);
     const saved = hydrateState();
+    if (urlParams.get('landing') === '1') return;
+
     if (saved.csvText) {
         getHeatmapDataFromCsvText(saved.csvText);
         if (urlParams.get('source') === 'wrapped' && canonicalizeProfileUrl(saved.profileUrl)) {

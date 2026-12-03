@@ -232,6 +232,23 @@ body {
     line-height: 1.3;
 }
 
+.mp-login-cta {
+    margin: 2px 0 14px;
+    text-align: center;
+}
+
+.mp-login-link {
+    color: #fde68a;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.mp-login-link:hover,
+.mp-login-link:focus-visible {
+    color: #fff7ed;
+}
+
 .file-btn {
     display: block;
     width: 100%;

@@ -1,4 +1,7 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Only match direct requests so the internal rewrite below doesn't loop.
+    RewriteCond %{THE_REQUEST} \s/[^\s?]*heatmap\.html[\s?]
+    RewriteRule ^heatmap\.html$ heatmap [R=301,L]
     RewriteRule ^heatmap/?$ heatmap.html [L]
 </IfModule>

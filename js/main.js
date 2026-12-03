@@ -1,7 +1,7 @@
 ﻿// --- App State ---
 let cardsData = [];
 let currentSlideIndex = 0;
-const slideDuration = 7000;
+const slideDuration = 10000;
 let progressInterval = null;
 let startTime = 0;
 let progressElapsed = 0;
@@ -649,12 +649,11 @@ function processTickList(ticks, targetSeasonYear = currentSeasonYear) {
     const climbedEveryWinterMonth = winterMonths.size === 3;
     const qualifiesForNoOffseason = winterPaceRatio >= 0.15 || climbedEveryWinterMonth;
     const noOffseasonCriteria = [];
-    if (summerTicks > 0 && winterPaceRatio >= 0.15) {
-        noOffseasonCriteria.push('Winter pace 15%+ of summer');
+    if (summerTicks > 0 && winterPaceRatio >= 0.5) {
+        noOffseasonCriteria.push('Winter pace 50%+ of summer');
     }
     if (climbedEveryWinterMonth) noOffseasonCriteria.push('Got out each winter month');
     if (winterTicks > 25) noOffseasonCriteria.push(`${winterTicks} ticks`);
-    if (noOffseasonCriteria.length) noOffseasonCriteria.push('Not a Skier');
     const noOffseason = qualifiesForNoOffseason
         ? {
             winterPacePercent,
@@ -767,6 +766,7 @@ function processTickList(ticks, targetSeasonYear = currentSeasonYear) {
                 chodesRidden,
                 uniqueChodeRoutes: uniqueChodeRoutes.size,
                 jiuJitsuBeltLevel,
+                northBendExitCounts,
                 northBendExitSupremecist
             }
             : null,
@@ -954,13 +954,13 @@ function buildCardsFromStats(stats) {
     if (stats.northBender) {
         const northBendBonusStats = [
             { label: "North Bend Sends", value: stats.northBender.northBendSends },
-            stats.northBender.northBendExitSupremecist
-                ? {
-                    label: `Exit ${stats.northBender.northBendExitSupremecist.exit} ticks`,
-                    value: stats.northBender.northBendExitSupremecist.count,
-                    sticker: `Exit ${stats.northBender.northBendExitSupremecist.exit} Supremecist`
-                }
-                : null,
+            ...Object.entries(stats.northBender.northBendExitCounts).map(([exit, count]) => ({
+                label: `Exit ${exit} ticks`,
+                value: count,
+                sticker: stats.northBender.northBendExitSupremecist?.exit === exit
+                    ? `Exit ${exit} Supremecist`
+                    : null
+            })),
             stats.northBender.chodesRidden > 0
                 ? { label: "Chodes Ridden", value: stats.northBender.chodesRidden }
                 : null,
