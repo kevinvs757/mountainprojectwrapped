@@ -981,24 +981,44 @@ body {
     user-select: none;
     transform: rotate(15deg);
     transform-origin: center center;
+    animation: none;
+}
+
+.card-slide.active .nice-sticker {
     animation: slapSticker 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.card-slide.active .card-list .nice-sticker,
+.card-slide.active .bonus-list .nice-sticker {
+    animation-delay: 0.9s;
 }
 
 .nice-sticker-wrapper {
     position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    display: inline;
 }
 
 .nice-sticker-wrapper > .nice-sticker {
-    top: -10px;
-    right: -14px;
+    top: auto;
+    bottom: calc(100% + 4px);
+    right: -12px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: normal;
+    opacity: 1;
 }
 
-.stat-box > .nice-sticker {
-    top: -6px;
-    right: -6px;
+.card-list-item .nice-sticker-wrapper > .nice-sticker {
+    flex: none;
+    min-width: 0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.bg-north-bender .bonus-list .nice-sticker-wrapper > .nice-sticker {
+    bottom: calc(100% - 2px);
+    right: -16px;
 }
 
 .world-wall-sticker {
@@ -1042,15 +1062,15 @@ body {
     }
     55% {
         opacity: 1;
-        transform: scale(0.96) rotate(-8deg) translateY(0);
+        transform: scale(0.96) rotate(-6deg) translateY(0);
         filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
     }
     78% {
-        transform: scale(1.03) rotate(-10.5deg);
+        transform: scale(1.03) rotate(-8.5deg);
     }
     100% {
         opacity: 1;
-        transform: scale(1) rotate(-10deg);
+        transform: scale(1) rotate(-8deg);
         filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
     }
 }
@@ -1326,6 +1346,20 @@ body {
 
 .favorite-route-content span + span {
     font-size: 1.25rem;
+}
+
+.favorite-route-content .nice-sticker-wrapper {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.route-stats-content .nice-sticker-wrapper > .nice-sticker {
+    bottom: calc(100% - 2px);
+}
+
+.route-pitches-stat .nice-sticker-wrapper > .nice-sticker {
+    bottom: calc(100% - 8px);
 }
 
 .route-crag,

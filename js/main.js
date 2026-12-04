@@ -322,7 +322,13 @@ function isNiceValue(val) {
 function wrapWithNiceSticker(contentHtml, val) {
     const label = getNiceStickerLabel(val);
     if (!label) return contentHtml;
-    return `<span class="nice-sticker-wrapper">${contentHtml}<span class="nice-sticker" aria-hidden="true">${label}</span></span>`;
+
+    const content = String(contentHtml);
+    const numberMatch = content.match(/\d[\d,]*(?:\.\d+)?/);
+    if (!numberMatch) return content;
+
+    const numberWithSticker = `<span class="nice-sticker-wrapper">${numberMatch[0]}<span class="nice-sticker" aria-hidden="true">${label}</span></span>`;
+    return content.replace(numberMatch[0], numberWithSticker);
 }
 
 function findScenicImage(markdown) {
@@ -1382,9 +1388,9 @@ function renderDeck() {
 
         if (card.routeStats) {
             innerHTML += `
-                <div class="favorite-route-content anim-element anim-3">
+                <div class="favorite-route-content route-stats-content anim-element anim-3">
                     <strong>${card.routeStats.name}</strong>
-                    <span id="route-pitches-${i}">0 pitches</span>
+                    <span class="route-pitches-stat" id="route-pitches-${i}">0 pitches</span>
                     <span id="route-feet-${i}">0 feet</span>
                     <span class="route-crag">${getAreaAndCrag(card.routeStats.location)}</span>
                 </div>
@@ -1606,26 +1612,20 @@ function animateCounter(id, start, end, duration, suffix = '') {
     const obj = document.getElementById(id);
     if (!obj) return;
     let startTimestamp = null;
-    const parentContainer = obj.closest('.stat-box') || obj.parentElement;
-    const existingSticker = parentContainer?.querySelector(':scope > .nice-sticker');
-    if (existingSticker) existingSticker.remove();
 
     const step = (timestamp) => {
         if (!startTimestamp) startTimestamp = timestamp;
         const progress = Math.min((timestamp - startTimestamp) / duration, 1);
         const currentVal = Math.floor(progress * (end - start) + start);
-        obj.innerHTML = currentVal.toLocaleString() + suffix;
+        const displayValue = currentVal.toLocaleString();
 
         if (progress < 1) {
+            obj.textContent = displayValue + suffix;
             window.requestAnimationFrame(step);
         } else if (isNiceValue(end)) {
-            if (parentContainer && !parentContainer.querySelector(':scope > .nice-sticker')) {
-                const sticker = document.createElement('span');
-                sticker.className = 'nice-sticker';
-                sticker.setAttribute('aria-hidden', 'true');
-                sticker.textContent = getNiceStickerLabel(end);
-                parentContainer.appendChild(sticker);
-            }
+            obj.innerHTML = `<span class="nice-sticker-wrapper">${displayValue}<span class="nice-sticker" aria-hidden="true">${getNiceStickerLabel(end)}</span></span>${suffix}`;
+        } else {
+            obj.textContent = displayValue + suffix;
         }
     };
     window.requestAnimationFrame(step);
